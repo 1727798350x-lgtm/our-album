@@ -2,25 +2,19 @@
   "site": {
     "title": "我们的故事",
     "names": [
-      "小宇",
-      "小满"
+      "勋",
+      "白"
     ],
-    "startDate": "2023-05-20",
-    "passcodeHash": "1155b0007068f8e930964e11ee161fe2958854fa8c82746890802b8ec38c9e67",
+    "startDate": "2026-11-30",
+    "passcodeHash": "78c0781a0697b8212d21711580c2c60616f80ab66ec717ecdbb8200be03407f8",
     "passcodeHint": "在一起的那天（月日 4 位）"
   },
   "anniversaries": [
     {
       "id": "a1",
       "name": "在一起纪念日",
-      "date": "2023-05-20",
+      "date": "2026-11-30",
       "repeat": "yearly"
-    },
-    {
-      "id": "a2",
-      "name": "每月小纪念日",
-      "date": "2023-05-20",
-      "repeat": "monthly"
     }
   ],
   "letter": {
@@ -28,7 +22,7 @@
     "content": "见字如面。\n\n看到这封信的你，一定已经发现了藏在爱心后面的小秘密。\n\n谢谢你陪我走过这么多日子，未来的路，我们还要一起慢慢走。\n\n—— 永远爱你的我"
   },
   "easterEgg": {
-    "word": "我爱你",
+    "word": "那咋了",
     "clicks": 5
   },
   "music": [],
@@ -37,10 +31,10 @@
       "id": "p_demo1",
       "src": "photos/p_demo1.png",
       "thumb": "photos/thumbs/p_demo1.png",
-      "date": "2023-05-20",
+      "date": "2026-11-30",
       "title": "我们在一起啦",
       "desc": "从今天开始，故事有了主角",
-      "location": "上海",
+      "location": "崖州",
       "hidden": false
     },
     {
