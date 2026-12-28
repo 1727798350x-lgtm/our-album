@@ -30,19 +30,25 @@
   <div id="app" class="app">
     <button id="effects-toggle" class="effects-toggle" title="特效开关" aria-label="特效开关">✦</button>
 
-    <header id="hero" class="hero">
-      <h1 id="hero-title" class="hero-title"></h1>
-      <p id="hero-names" class="hero-names"></p>
-      <p class="hero-days">在一起 <span id="days-together">-</span> 天</p>
-      <p id="next-anniv" class="hero-anniv"></p>
-    </header>
+    <main id="deck" class="deck">
+      <section id="hero" class="slide slide-hero">
+        <h1 id="hero-title" class="hero-title"></h1>
+        <p id="hero-names" class="hero-names"></p>
+        <p class="hero-days">在一起 <span id="days-together">-</span> 天</p>
+        <p id="next-anniv" class="hero-anniv"></p>
+        <footer class="footer">
+          <span id="footer-title"></span> · Made with ♥
+          <button id="secret-btn" class="secret-btn" title="小秘密" aria-label="小秘密">✉</button>
+        </footer>
+      </section>
+      <!-- 照片页由 js/gallery.js 动态插入 -->
+    </main>
 
-    <main id="timeline" class="timeline"></main>
-
-    <footer class="footer">
-      <span id="footer-title"></span> · Made with ♥
-      <button id="secret-btn" class="secret-btn" title="小秘密" aria-label="小秘密">✉</button>
-    </footer>
+    <nav id="pager" class="pager" aria-label="翻页">
+      <button id="page-prev" class="pager-btn" type="button">↑ 上一页</button>
+      <span id="page-indicator" class="pager-indicator">1 / 1</span>
+      <button id="page-next" class="pager-btn" type="button">下一页 ↓</button>
+    </nav>
   </div>
 
   <!-- 灯箱 -->

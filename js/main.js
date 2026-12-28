@@ -59,18 +59,18 @@ async function enter(data, fromGate) {
     gate.classList.add('is-hidden');
   }
 
-  const [{ initLightbox }, { initLetter }, { initHero }, { renderTimeline }, { initMusic }] = await Promise.all([
+  const [{ initLightbox }, { initLetter }, { initHero }, { initGallery }, { initMusic }] = await Promise.all([
     import('./lightbox.js').catch(() => ({})),
     import('./letter.js').catch(() => ({})),
     import('./hero.js').catch(() => ({})),
-    import('./timeline.js').catch(() => ({})),
+    import('./gallery.js').catch(() => ({})),
     import('./music.js').catch(() => ({})),
   ]);
 
   const lightbox = initLightbox ? initLightbox() : null;
   const letter = initLetter && lightbox ? initLetter(data, lightbox) : null;
   if (initHero) initHero(data, { onHeartReach: () => letter && letter.open() });
-  const visible = renderTimeline ? renderTimeline(data.photos, (i) => lightbox && lightbox.openList(visible, i)) : [];
+  const visible = initGallery ? initGallery(data.photos, (i) => lightbox && lightbox.openList(visible, i)) : [];
   const music = initMusic ? initMusic(data.music) : null;
   if (fromGate && music) music.tryPlay();
   document.getElementById('footer-title').textContent = (data.site && data.site.title) || '';
