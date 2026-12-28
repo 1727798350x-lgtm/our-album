@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我们的故事</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body class="is-locked">
+
+  <!-- 暗号门 -->
+  <section id="gate" class="gate is-hidden" aria-label="暗号门">
+    <div class="gate-inner">
+      <div class="gate-emoji">♥</div>
+      <h1 id="gate-title" class="gate-title">我们的故事</h1>
+      <p class="gate-subtitle">输入暗号，进入我们的世界</p>
+      <form id="gate-form" autocomplete="off">
+        <input id="gate-input" type="password" placeholder="暗号" maxlength="32" required>
+        <button type="submit">进入</button>
+      </form>
+      <p id="gate-hint" class="gate-hint"></p>
+      <p id="gate-error" class="gate-error" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- 飘落特效 -->
+  <canvas id="effects-canvas" aria-hidden="true"></canvas>
+
+  <!-- 应用主体 -->
+  <div id="app" class="app">
+    <button id="effects-toggle" class="effects-toggle" title="特效开关" aria-label="特效开关">✦</button>
+
+    <header id="hero" class="hero">
+      <h1 id="hero-title" class="hero-title"></h1>
+      <p id="hero-names" class="hero-names"></p>
+      <p class="hero-days">在一起 <span id="days-together">-</span> 天</p>
+      <p id="next-anniv" class="hero-anniv"></p>
+    </header>
+
+    <main id="timeline" class="timeline"></main>
+
+    <footer class="footer">
+      <span id="footer-title"></span> · Made with ♥
+      <button id="secret-btn" class="secret-btn" title="小秘密" aria-label="小秘密">✉</button>
+    </footer>
+  </div>
+
+  <!-- 灯箱 -->
+  <div id="lightbox" class="lightbox is-hidden" role="dialog" aria-modal="true">
+    <button class="lb-close" aria-label="关闭">×</button>
+    <button class="lb-prev" aria-label="上一张">‹</button>
+    <figure class="lb-figure">
+      <img class="lb-img" alt="">
+      <figcaption class="lb-caption">
+        <div class="lb-meta" id="lb-meta"></div>
+        <div class="lb-title" id="lb-title"></div>
+        <div class="lb-desc" id="lb-desc"></div>
+      </figcaption>
+    </figure>
+    <button class="lb-next" aria-label="下一张">›</button>
+  </div>
+
+  <!-- 情书弹层 -->
+  <div id="letter" class="letter is-hidden" role="dialog" aria-modal="true">
+    <div class="letter-paper">
+      <button class="letter-close" aria-label="关闭">×</button>
+      <h2 id="letter-title" class="letter-title"></h2>
+      <p id="letter-content" class="letter-content"></p>
+      <div id="letter-photos" class="letter-photos"></div>
+    </div>
+  </div>
+
+  <!-- 密语输入小弹窗 -->
+  <div id="secret-modal" class="secret-modal is-hidden" role="dialog" aria-modal="true">
+    <form id="secret-form" class="secret-box">
+      <p class="secret-tip">输入密语，有一封特别的信</p>
+      <input id="secret-input" type="text" placeholder="密语" maxlength="32">
+      <div class="secret-actions">
+        <button type="button" id="secret-cancel">算了</button>
+        <button type="submit">打开</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- 音乐播放器 -->
+  <div id="music-player" class="music is-hidden">
+    <div class="music-panel">
+      <span id="music-title" class="music-title"></span>
+      <div class="music-controls">
+        <button id="music-prev" aria-label="上一首">⏮</button>
+        <button id="music-play" aria-label="播放/暂停">▶</button>
+        <button id="music-next" aria-label="下一首">⏭</button>
+      </div>
+    </div>
+    <button id="music-disc" class="music-disc" aria-label="音乐">♪</button>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
