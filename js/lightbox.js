@@ -36,7 +36,8 @@ export function initLightbox() {
   function close() {
     isOpen = false;
     lb.classList.add('is-hidden');
-    document.body.classList.remove('no-scroll');
+    const letterEl = document.getElementById('letter');
+    if (!letterEl || letterEl.classList.contains('is-hidden')) document.body.classList.remove('no-scroll');
   }
 
   lb.querySelector('.lb-close').addEventListener('click', close);
