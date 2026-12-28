@@ -41,7 +41,7 @@
   - `nextAnniversary(anniversaries: {name,date,repeat}[], today?: Date): { name: string, date: string, daysLeft: number } | null`
   - `sha256Hex(text: string): Promise<string>` — 小写 hex（Node 24 与浏览器通用，用全局 `crypto.subtle`）
 
-- [ ] **Step 1: 写失败的测试** `tests/utils.test.js`
+- [x] **Step 1: 写失败的测试** `tests/utils.test.js`
 
 ```js
 import test from 'node:test';
@@ -124,12 +124,12 @@ test('sha256Hex 与已知哈希一致', async () => {
 });
 ```
 
-- [ ] **Step 2: 运行测试确认失败**
+- [x] **Step 2: 运行测试确认失败**
 
 Run: `cd "D:/Desktop/相册" && node --test tests/`
 Expected: FAIL — `Cannot find module '../js/utils.js'`
 
-- [ ] **Step 3: 实现 `js/utils.js`**
+- [x] **Step 3: 实现 `js/utils.js`**
 
 ```js
 export function pad2(n) {
@@ -206,12 +206,12 @@ export async function sha256Hex(text) {
 }
 ```
 
-- [ ] **Step 4: 运行测试确认全部通过**
+- [x] **Step 4: 运行测试确认全部通过**
 
 Run: `cd "D:/Desktop/相册" && node --test tests/`
 Expected: 12 tests pass, 0 fail
 
-- [ ] **Step 5: 提交**
+- [x] **Step 5: 提交**
 
 ```bash
 cd "D:/Desktop/相册" && git add js/utils.js tests/utils.test.js && git commit -m "feat: 日期计算与哈希工具函数及单测"
@@ -230,7 +230,7 @@ cd "D:/Desktop/相册" && git add js/utils.js tests/utils.test.js && git commit 
 - Consumes: 无
 - Produces: `data.json` 结构（字段名与设计文档 §5 一致：`site{title,names,startDate,passcodeHash,passcodeHint}`, `anniversaries[{id,name,date,repeat}]`, `letter{title,content}`, `easterEgg{word,clicks}`, `music[]`, `photos[{id,src,thumb,date,title,desc,location,hidden}]`）
 
-- [ ] **Step 1: 用 Pillow 生成 6 张渐变占位图（主图 1200×800 + 缩略图 480×320）**
+- [x] **Step 1: 用 Pillow 生成 6 张渐变占位图（主图 1200×800 + 缩略图 480×320）**
 
 ```bash
 cd "D:/Desktop/相册" && PYTHONUTF8=1 python - <<'PY'
@@ -279,7 +279,7 @@ ls photos photos/thumbs
 
 Expected: 6 个 `ok p_demoN`，两个目录各 6 个 png
 
-- [ ] **Step 2: 写 `data.json`**
+- [x] **Step 2: 写 `data.json`**
 
 ```json
 {
@@ -311,7 +311,7 @@ Expected: 6 个 `ok p_demoN`，两个目录各 6 个 png
 }
 ```
 
-- [ ] **Step 3: 创建 `.nojekyll` 并校验 JSON**
+- [x] **Step 3: 创建 `.nojekyll` 并校验 JSON**
 
 ```bash
 cd "D:/Desktop/相册" && touch .nojekyll && node -e "JSON.parse(require('fs').readFileSync('data.json','utf8')); console.log('json ok')"
@@ -319,7 +319,7 @@ cd "D:/Desktop/相册" && touch .nojekyll && node -e "JSON.parse(require('fs').r
 
 Expected: `json ok`
 
-- [ ] **Step 4: 提交**
+- [x] **Step 4: 提交**
 
 ```bash
 cd "D:/Desktop/相册" && git add data.json .nojekyll photos && git commit -m "feat: 种子数据与占位示例照片"
@@ -346,7 +346,7 @@ cd "D:/Desktop/相册" && git add data.json .nojekyll photos && git commit -m "f
   - 音乐：`#music-player` `.music-panel` `#music-title` `#music-play` `#music-prev` `#music-next` `#music-disc`
   - 通用工具类：`.is-hidden`（隐藏）、`body.no-scroll`（锁滚动）、`body.is-locked #app { display:none }`
 
-- [ ] **Step 1: 写 `index.html`**
+- [x] **Step 1: 写 `index.html`**
 
 ```html
 <!DOCTYPE html>
@@ -451,7 +451,7 @@ cd "D:/Desktop/相册" && git add data.json .nojekyll photos && git commit -m "f
 </html>
 ```
 
-- [ ] **Step 2: 写 `css/style.css`**
+- [x] **Step 2: 写 `css/style.css`**
 
 ```css
 /* ---------- 基础 ---------- */
@@ -595,7 +595,7 @@ img { display: block; max-width: 100%; }
 }
 ```
 
-- [ ] **Step 3: 写 `.gitignore`**
+- [x] **Step 3: 写 `.gitignore`**
 
 ```gitignore
 admin/
@@ -603,7 +603,7 @@ originals/
 node_modules/
 ```
 
-- [ ] **Step 4: 骨架自检（此时 main.js 未创建，属预期 404）**
+- [x] **Step 4: 骨架自检（此时 main.js 未创建，属预期 404）**
 
 ```bash
 cd "D:/Desktop/相册" && (python -m http.server 8000 >/dev/null 2>&1 &) ; sleep 1; curl -s -o /dev/null -w "index %{http_code}\n" http://localhost:8000/index.html; curl -s -o /dev/null -w "css %{http_code}\n" http://localhost:8000/css/style.css; curl -s -o /dev/null -w "data %{http_code}\n" http://localhost:8000/data.json
@@ -611,7 +611,7 @@ cd "D:/Desktop/相册" && (python -m http.server 8000 >/dev/null 2>&1 &) ; sleep
 
 Expected: `index 200`、`css 200`、`data 200`（js/main.js 404 属预期，Task 4 创建）
 
-- [ ] **Step 5: 提交**
+- [x] **Step 5: 提交**
 
 ```bash
 cd "D:/Desktop/相册" && git add index.html css/style.css .gitignore && git commit -m "feat: 页面骨架与全站样式"
@@ -630,7 +630,7 @@ cd "D:/Desktop/相册" && git add index.html css/style.css .gitignore && git com
 
 > 实现说明：为避免 Task 4–10 之间互相阻塞，main.js 用 `Promise.allSettled` + 动态 `import()` 装配尚未存在的模块；Task 10 完成后这些模块全部存在，效果即完整。
 
-- [ ] **Step 1: 写 `js/main.js`**
+- [x] **Step 1: 写 `js/main.js`**
 
 ```js
 import { sha256Hex } from './utils.js';
@@ -718,7 +718,7 @@ async function initEffects(data) {
 }
 ```
 
-- [ ] **Step 2: 浏览器验证暗号门**
+- [x] **Step 2: 浏览器验证暗号门**
 
 确保静态服务在跑（Task 3 已后台启动 `python -m http.server 8000`，如已停则重启）：
 打开 `http://localhost:8000/`
@@ -729,7 +729,7 @@ Expected:
 4. 刷新页面 → 直接进主页，不再要求暗号
 5. DevTools Application 里 `localStorage.albumUnlocked = "1"`；删掉它并刷新 → 暗号门重新出现
 
-- [ ] **Step 3: 提交**
+- [x] **Step 3: 提交**
 
 ```bash
 cd "D:/Desktop/相册" && git add js/main.js && git commit -m "feat: 启动流程与暗号门"
@@ -746,7 +746,7 @@ cd "D:/Desktop/相册" && git add js/main.js && git commit -m "feat: 启动流�
 - Consumes: `daysTogether`, `nextAnniversary`, `parseDate`（utils.js）；DOM `#hero-title` `#hero-names` `#days-together` `#next-anniv`
 - Produces: `initHero(data, { onHeartReach?: () => void }): { update: () => void }`；爱心按钮 `#hero-heart`，连点达到 `data.easterEgg.clicks`（间隔 >3s 清零）时调用 `onHeartReach`
 
-- [ ] **Step 1: 写 `js/hero.js`**
+- [x] **Step 1: 写 `js/hero.js`**
 
 ```js
 import { daysTogether, nextAnniversary, parseDate } from './utils.js';
@@ -812,7 +812,7 @@ export function initHero(data, { onHeartReach } = {}) {
 }
 ```
 
-- [ ] **Step 2: 浏览器验证**
+- [x] **Step 2: 浏览器验证**
 
 刷新 `http://localhost:8000/`（先在 DevTools 清掉 `albumUnlocked` 再过关，或直接已解锁）
 Expected（今天 2026-12-28，startDate 2023-05-20）：
@@ -821,7 +821,7 @@ Expected（今天 2026-12-28，startDate 2023-05-20）：
 - 「下一个纪念日：每月小纪念日 · 2027 年 1 月 20 日 · 还有 23 天」（每月 20 号早于每年纪念日 5-20，取最近）
 - 点爱心 4 次无反应，第 5 次触发 `onHeartReach`（当前 letter 模块未就绪，控制台无报错即可）
 
-- [ ] **Step 3: 复算天数**
+- [x] **Step 3: 复算天数**
 
 ```bash
 node -e "console.log(Math.round((new Date(2026,11,28)-new Date(2023,4,20))/86400000)+1)"
@@ -829,7 +829,7 @@ node -e "console.log(Math.round((new Date(2026,11,28)-new Date(2023,4,20))/86400
 
 Expected: `1319`
 
-- [ ] **Step 4: 提交**
+- [x] **Step 4: 提交**
 
 ```bash
 cd "D:/Desktop/相册" && git add js/hero.js && git commit -m "feat: 恋爱计时、纪念日倒数与爱心彩蛋入口"
@@ -846,7 +846,7 @@ cd "D:/Desktop/相册" && git add js/hero.js && git commit -m "feat: 恋爱计�
 - Consumes: `parseDate`（utils.js）；DOM `#timeline`
 - Produces: `renderTimeline(photos, onPhotoClick?: (indexInVisibleList: number) => void): Photo[]` — 渲染非 hidden 照片（按 date 升序、按年月分组），返回排序后的可见照片数组（索引即 `onPhotoClick` 回调的 index）
 
-- [ ] **Step 1: 写 `js/timeline.js`**
+- [x] **Step 1: 写 `js/timeline.js`**
 
 ```js
 import { parseDate } from './utils.js';
@@ -935,7 +935,7 @@ export function renderTimeline(photos, onPhotoClick) {
 }
 ```
 
-- [ ] **Step 2: 浏览器验证**
+- [x] **Step 2: 浏览器验证**
 
 刷新 `http://localhost:8000/`
 Expected:
@@ -944,7 +944,7 @@ Expected:
 - 卡片含缩略图、日期（如「5 月 20 日」）、标题、描述、地点
 - 点击卡片目前无反应（lightbox 未接入，属预期）
 
-- [ ] **Step 3: 提交**
+- [x] **Step 3: 提交**
 
 ```bash
 cd "D:/Desktop/相册" && git add js/timeline.js && git commit -m "feat: 时间线相册渲染"
@@ -961,7 +961,7 @@ cd "D:/Desktop/相册" && git add js/timeline.js && git commit -m "feat: 时间�
 - Consumes: DOM `#lightbox` `.lb-close` `.lb-prev` `.lb-next` `.lb-img` `#lb-meta` `#lb-title` `#lb-desc`
 - Produces: `initLightbox(): { openList(photos: Photo[], index?: number): void }` — 供时间线与情书弹层调用
 
-- [ ] **Step 1: 写 `js/lightbox.js`**
+- [x] **Step 1: 写 `js/lightbox.js`**
 
 ```js
 export function initLightbox() {
@@ -1029,7 +1029,7 @@ export function initLightbox() {
 }
 ```
 
-- [ ] **Step 2: 浏览器验证**
+- [x] **Step 2: 浏览器验证**
 
 刷新页面并过暗号门：
 Expected:
@@ -1039,7 +1039,7 @@ Expected:
 4. 移动模拟（DevTools 手机模式）左右滑动可切换
 5. 灯箱只包含 5 张时间线照片，不含隐藏照片
 
-- [ ] **Step 3: 提交**
+- [x] **Step 3: 提交**
 
 ```bash
 cd "D:/Desktop/相册" && git add js/lightbox.js && git commit -m "feat: 胶片感灯箱浏览"
@@ -1056,7 +1056,7 @@ cd "D:/Desktop/相册" && git add js/lightbox.js && git commit -m "feat: 胶片�
 - Consumes: DOM `#effects-canvas` `#effects-toggle`；`localStorage.effectsOn`（`"1"`/`"0"`）
 - Produces: `initEffects(data?): void` — main.js 调用
 
-- [ ] **Step 1: 写 `js/effects.js`**
+- [x] **Step 1: 写 `js/effects.js`**
 
 ```js
 export function initEffects() {
@@ -1160,7 +1160,7 @@ export function initEffects() {
 }
 ```
 
-- [ ] **Step 2: 浏览器验证**
+- [x] **Step 2: 浏览器验证**
 
 刷新页面：
 Expected:
@@ -1168,7 +1168,7 @@ Expected:
 2. 点右上角 ✦ 关闭特效（粒子消失，图标变 ✧）；刷新页面仍保持关闭（`localStorage.effectsOn="0"`）；再点开恢复
 3. devtools 手机模式（390×844）粒子正常铺满、无横向滚动条
 
-- [ ] **Step 3: 提交**
+- [x] **Step 3: 提交**
 
 ```bash
 cd "D:/Desktop/相册" && git add js/effects.js && git commit -m "feat: 爱心星光飘落特效与开关"
@@ -1185,7 +1185,7 @@ cd "D:/Desktop/相册" && git add js/effects.js && git commit -m "feat: 爱心�
 - Consumes: DOM `#music-player` `.music-panel` `#music-title` `#music-play` `#music-prev` `#music-next` `#music-disc`；`data.music[]` 元素 `{id, title, artist, src}`
 - Produces: `initMusic(tracks): { tryPlay(): void }` — 列表为空时保持隐藏并返回空实现
 
-- [ ] **Step 1: 写 `js/music.js`**
+- [x] **Step 1: 写 `js/music.js`**
 
 ```js
 export function initMusic(tracks) {
@@ -1239,12 +1239,12 @@ export function initMusic(tracks) {
 }
 ```
 
-- [ ] **Step 2: 浏览器验证（空列表场景）**
+- [x] **Step 2: 浏览器验证（空列表场景）**
 
 刷新页面：
 Expected: 右下角**没有**音乐播放器（`data.music = []`）。真实 mp3 播放验证放在 Task 12 上传音乐后做。
 
-- [ ] **Step 3: 提交**
+- [x] **Step 3: 提交**
 
 ```bash
 cd "D:/Desktop/相册" && git add js/music.js && git commit -m "feat: 背景音乐播放器"
@@ -1261,7 +1261,7 @@ cd "D:/Desktop/相册" && git add js/music.js && git commit -m "feat: 背景音�
 - Consumes: DOM `#letter` `.letter-close` `#letter-title` `#letter-content` `#letter-photos` `#secret-btn` `#secret-modal` `#secret-form` `#secret-input` `#secret-cancel`；`lightbox.openList(photos, index)`；`data.letter{title,content}`、`data.photos[].hidden`、`data.easterEgg.word`
 - Produces: `initLetter(data, lightbox): { open(): void }`
 
-- [ ] **Step 1: 写 `js/letter.js`**
+- [x] **Step 1: 写 `js/letter.js`**
 
 ```js
 export function initLetter(data, lightbox) {
@@ -1369,7 +1369,7 @@ export function initLetter(data, lightbox) {
 }
 ```
 
-- [ ] **Step 2: 整站浏览器联调**
+- [x] **Step 2: 整站浏览器联调**
 
 刷新 `http://localhost:8000/`：
 Expected:
@@ -1379,7 +1379,7 @@ Expected:
 4. 页脚点 ✉ → 弹出密语框：输入错的 → 占位文字变「不对哦，再想想」；输入「我爱你」→ 打开情书
 5. 全部模块联动无控制台报错
 
-- [ ] **Step 3: 提交**
+- [x] **Step 3: 提交**
 
 ```bash
 cd "D:/Desktop/相册" && git add js/letter.js && git commit -m "feat: 彩蛋情书弹层与密语入口"
@@ -1403,7 +1403,7 @@ cd "D:/Desktop/相册" && git add js/letter.js && git commit -m "feat: 彩蛋情
   - `GET /api/status` → `{ lastCommit, remoteUrl, hasRemote }`
   - `POST /api/publish` → `{ ok, log }`
 
-- [ ] **Step 1: 写 `admin/server.js`**
+- [x] **Step 1: 写 `admin/server.js`**
 
 ```js
 import http from 'node:http';
@@ -1629,7 +1629,7 @@ server.listen(PORT, HOST, () => {
 });
 ```
 
-- [ ] **Step 2: 启动服务并用 curl 验证 API**
+- [x] **Step 2: 启动服务并用 curl 验证 API**
 
 ```bash
 cd "D:/Desktop/相册" && (node admin/server.js > /tmp/album-admin.log 2>&1 &) ; sleep 2
@@ -1650,7 +1650,7 @@ Expected:
 - PUT 返回 `{"ok":true,"passcodeHash":"1155b000..."}`；`hash ok: true no plain: true`
 - 注：data.json 会被重新格式化写回（无实质变化，`git diff` 应无差异或仅格式）
 
-- [ ] **Step 3: 验证文件上传/删除端点**
+- [x] **Step 3: 验证文件上传/删除端点**
 
 ```bash
 cd "D:/Desktop/相册" && printf 'hello' > /tmp/t.bin
@@ -1662,7 +1662,7 @@ ls originals/ ; rm -f /tmp/t.bin
 
 Expected: 上传返回 `{"ok":true,"path":"originals/test_tmp.jpg"}`，`originals/` 出现该文件；删除返回 `{"ok":true}` 后文件消失
 
-- [ ] **Step 4: 无 git 提交（admin/ 在 .gitignore 中，按设计不入库）。停止测试服务**
+- [x] **Step 4: 无 git 提交（admin/ 在 .gitignore 中，按设计不入库）。停止测试服务**
 
 ```bash
 netstat -ano | grep ":8787" | grep LISTENING | awk '{print $5}' | sort -u | xargs -r -n1 taskkill //F //PID 2>/dev/null; echo stopped
@@ -1682,7 +1682,7 @@ netstat -ano | grep ":8787" | grep LISTENING | awk '{print $5}' | sort -u | xarg
 - Consumes: Task 11 的 HTTP API（`/api/data` GET/PUT、`/api/file` POST/DELETE、`/api/status`、`/api/publish`、`/preview/`）
 - Produces: 三个标签页「照片 / 设置 / 发布」；自动存盘（防抖 600ms）；照片拖拽压缩流程（主图 ≤1920 WebP 0.82 回退 JPEG 0.85；缩略图 ≤480 WebP 0.78 回退 JPEG 0.8；原图进 `originals/`）
 
-- [ ] **Step 1: 写 `admin/admin.html`**
+- [x] **Step 1: 写 `admin/admin.html`**
 
 ```html
 <!DOCTYPE html>
@@ -1756,7 +1756,7 @@ netstat -ano | grep ":8787" | grep LISTENING | awk '{print $5}' | sort -u | xarg
 </html>
 ```
 
-- [ ] **Step 2: 写 `admin/admin.css`**
+- [x] **Step 2: 写 `admin/admin.css`**
 
 ```css
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -1797,7 +1797,7 @@ fieldset label input[type="text"], fieldset label input[type="password"], fields
 a { color: #c94a5c; }
 ```
 
-- [ ] **Step 3: 写 `admin/admin.js`**
+- [x] **Step 3: 写 `admin/admin.js`**
 
 ```js
 const $ = (id) => document.getElementById(id);
@@ -2193,7 +2193,7 @@ async function main() {
 main();
 ```
 
-- [ ] **Step 4: 写 `admin/启动管理.bat`**
+- [x] **Step 4: 写 `admin/启动管理.bat`**
 
 ```bat
 @echo off
@@ -2203,7 +2203,7 @@ node admin\server.js
 pause
 ```
 
-- [ ] **Step 5: 浏览器验证管理页（先停止 Task 11 的测试服务，若还在跑）**
+- [x] **Step 5: 浏览器验证管理页（先停止 Task 11 的测试服务，若还在跑）**
 
 ```bash
 cd "D:/Desktop/相册" && (node admin/server.js > /tmp/album-admin.log 2>&1 &) ; sleep 2; curl -s -o /dev/null -w "admin %{http_code}\n" http://127.0.0.1:8787/ ; curl -s -o /dev/null -w "js %{http_code}\n" http://127.0.0.1:8787/admin.js
@@ -2220,7 +2220,7 @@ cd "D:/Desktop/相册" && (node admin/server.js > /tmp/album-admin.log 2>&1 &) ;
 8. 发布 tab：显示最近提交与远程（未配置）；点「发布到 GitHub」→ 日志显示失败原因「尚未配置 GitHub 远程仓库」（预期，此时本地已自动 commit）
 9. 打开本地预览链接正常
 
-- [ ] **Step 6: 无 git 提交（admin/ 不入库）。停止服务**
+- [x] **Step 6: 无 git 提交（admin/ 不入库）。停止服务**
 
 ```bash
 netstat -ano | grep ":8787" | grep LISTENING | awk '{print $5}' | sort -u | xargs -r -n1 taskkill //F //PID 2>/dev/null; echo stopped
@@ -2237,7 +2237,7 @@ netstat -ano | grep ":8787" | grep LISTENING | awk '{print $5}' | sort -u | xarg
 - Consumes: 全部前面任务的产出
 - Produces: 使用说明与上线步骤文档
 
-- [ ] **Step 1: 写 `README.md`**
+- [x] **Step 1: 写 `README.md`**
 
 ```markdown
 # 我们的故事 · 情侣线上相册
@@ -2288,7 +2288,7 @@ netstat -ano | grep ":8787" | grep LISTENING | awk '{print $5}' | sort -u | xarg
 - **测试**：`node --test tests/`
 ```
 
-- [ ] **Step 2: 最终整体验收（本地预览，桌面 1440×900 + 移动模拟 390×844）**
+- [x] **Step 2: 最终整体验收（本地预览，桌面 1440×900 + 移动模拟 390×844）**
 
 ```bash
 cd "D:/Desktop/相册" && node --test tests/ && (node admin/server.js > /tmp/album-admin.log 2>&1 &) ; sleep 2; curl -s -o /dev/null -w "preview %{http_code}\n" http://127.0.0.1:8787/preview/
@@ -2303,7 +2303,7 @@ cd "D:/Desktop/相册" && node --test tests/ && (node admin/server.js > /tmp/alb
 6. 页脚 ✉ 密语：错误提示、正确「我爱你」打开情书
 7. 控制台无报错；`git status` 工作区干净（admin/、originals/ 被忽略）
 
-- [ ] **Step 3: 提交**
+- [x] **Step 3: 提交**
 
 ```bash
 cd "D:/Desktop/相册" && git add README.md data.json && git commit -m "docs: 使用说明与上线步骤"
